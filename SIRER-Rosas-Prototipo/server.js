@@ -32,7 +32,7 @@ function createApp(options={}) {
  return http.createServer(async(req,res)=>{
    try{
     const u=new URL(req.url,'http://localhost');const pathname=decodeURIComponent(u.pathname);const method=req.method;
-    res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','strict-origin-when-cross-origin'');
+    res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
     if(pathname==='/api/health'&&method==='GET')return send(res,200,{ok:true,service:'SIRER-Rosas',time:new Date().toISOString()});
     if(pathname==='/api/auth/login'&&method==='POST'){
       const b=await read(req);const db=load();const found=db.users.find(x=>x.email===String(b.email||'').trim().toLowerCase());
